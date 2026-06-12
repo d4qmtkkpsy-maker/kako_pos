@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // QRIS proof photos: hanya user login yang bisa upload dan baca
+    match /qris_proofs/{filename} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024  // max 5MB
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Menu images: semua user login bisa baca, hanya yang login bisa upload
+    match /menu_images/{filename} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.resource.size < 3 * 1024 * 1024  // max 3MB
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

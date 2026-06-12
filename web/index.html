@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    KaKo Thai Tea POS - Flutter Web
+    Hosting: Vercel
+    Build: flutter build web --release
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- SEO & PWA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KaKo Thai Tea POS - Sistem Kasir berbasis Flutter & Firebase">
+  <meta name="theme-color" content="#081612">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KaKo POS">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KaKo Thai Tea POS">
+  <meta property="og:description" content="Sistem Kasir Modern - Flutter + Firebase">
+  <meta property="og:type" content="website">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <title>KaKo Thai Tea POS</title>
+
+  <style>
+    /* Loading screen sebelum Flutter load */
+    body {
+      background-color: #081612;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #081612;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s ease;
+    }
+
+    #loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-emoji {
+      font-size: 56px;
+      margin-bottom: 16px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loading-title {
+      color: #95D3BA;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .loading-subtitle {
+      color: #89938D;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .loading-bar-container {
+      width: 200px;
+      height: 4px;
+      background: #1E2D28;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loading-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #064E3B, #95D3BA);
+      border-radius: 2px;
+      animation: loading 2s ease-in-out forwards;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes loading {
+      0% { width: 0%; }
+      50% { width: 70%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <div class="loading-emoji">🧋</div>
+    <div class="loading-title">KaKo Thai Tea POS</div>
+    <div class="loading-subtitle">Memuat aplikasi kasir...</div>
+    <div class="loading-bar-container">
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      const loading = document.getElementById('loading-screen');
+      if (loading) {
+        loading.classList.add('hidden');
+        setTimeout(() => loading.remove(), 500);
+      }
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

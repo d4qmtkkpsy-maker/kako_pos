@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Emerald & Roast Dark - background color -->
+    <color name="background">#FF081612</color>
+    <color name="primary">#FF95D3BA</color>
+</resources>
