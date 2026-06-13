@@ -59,7 +59,10 @@ macos/Flutter/ephemeral/
 
 # Logs
 *.log
-pubspec.lock
+# pubspec.lock - JANGAN di-ignore, perlu untuk CI reproducible builds
+# pubspec.lock
 
 # Test coverage
 coverage/
+
+.vercel

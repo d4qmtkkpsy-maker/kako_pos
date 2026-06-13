@@ -1,48 +1,22 @@
 {
   "version": 2,
-  "name": "kako-pos",
-  "builds": [
-    {
-      "src": "build/web/**",
-      "use": "@vercel/static"
-    }
-  ],
+  "outputDirectory": "build/web",
   "routes": [
     {
       "src": "/assets/(.*)",
-      "dest": "/build/web/assets/$1"
+      "headers": { "cache-control": "public, max-age=31536000, immutable" },
+      "dest": "/assets/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/build/web/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "src": "/canvaskit/(.*)",
+      "headers": { "cache-control": "public, max-age=31536000, immutable" },
+      "dest": "/canvaskit/$1"
     },
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
-        }
-      ]
-    }
+      "src": "/(.*\\.(js|json|wasm|png|jpg|svg|ico|css))",
+      "headers": { "cache-control": "public, max-age=86400" },
+      "dest": "/$1"
+    },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
