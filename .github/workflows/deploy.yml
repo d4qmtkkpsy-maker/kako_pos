@@ -24,8 +24,34 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Enable Flutter Web
+        run: flutter config --enable-web
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Write Firebase options (from secret or stub)
+        run: |
+          if [ -n "${{ secrets.FIREBASE_OPTIONS_DART }}" ]; then
+            echo "${{ secrets.FIREBASE_OPTIONS_DART }}" > lib/firebase_options.dart
+          else
+            cat > lib/firebase_options.dart << 'DARTEOF'
+          // Auto-generated stub for CI
+          import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+          import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
+          class DefaultFirebaseOptions {
+            static FirebaseOptions get currentPlatform => web;
+            static const FirebaseOptions web = FirebaseOptions(
+              apiKey: 'stub',
+              appId: 'stub',
+              messagingSenderId: 'stub',
+              projectId: 'stub',
+              storageBucket: 'stub',
+              authDomain: 'stub',
+            );
+          }
+          DARTEOF
+          fi
 
       - name: Analyze code
         run: flutter analyze --no-fatal-infos
@@ -49,6 +75,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Enable Flutter Web
+        run: flutter config --enable-web
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -56,7 +85,7 @@ jobs:
         run: echo "${{ secrets.FIREBASE_OPTIONS_DART }}" > lib/firebase_options.dart
 
       - name: Build Flutter Web (release)
-        run: flutter build web --release --web-renderer canvaskit --dart-define=FLUTTER_WEB_USE_SKIA=true
+        run: flutter build web --release --web-renderer canvaskit
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
